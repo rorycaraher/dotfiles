@@ -161,9 +161,11 @@ else
   printf '    age-keygen -o %s\n' "$sops_age_key"
 fi
 
-# Realise the pinned tools from the config we just linked. Non-fatal.
+# Trust both paths: mise may resolve the symlink to the repo file. Non-fatal.
 if command -v mise >/dev/null 2>&1; then
-  step "Installing mise tools..."
+  step "Trusting and installing mise tools..."
+  run mise trust "$HOME/.config/mise/config.toml" "$DOTFILES/mise/config.toml" \
+    || warn "mise trust failed -- run 'mise trust' by hand later."
   run mise install || warn "mise install failed -- run 'mise install' by hand later."
 fi
 

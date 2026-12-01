@@ -2,7 +2,7 @@
 
 ```sh
 ./bootstrap.sh     # Homebrew (if missing), then brew bundle the Brewfile
-./install.sh       # symlinks, settings merges, runtime dirs, mise install
+./install.sh       # symlinks, settings merges, runtime dirs, mise trust + install
 ./macos.sh         # optional: macOS defaults, see macos.md
 exec zsh
 ```
