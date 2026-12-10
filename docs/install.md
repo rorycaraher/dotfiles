@@ -54,10 +54,10 @@ not in the Brewfile; macOS ships it.
 
 ## Host-specific config
 
-Neither location is managed or committed.
+None of these is managed or committed.
 
 | Path | For |
 |---|---|
 | `~/.config/zsh-private/*.zsh` | aliases, tokens, paths; sourced after `zsh/config/` |
 | `~/.config/mise/conf.d/*.toml` | extra mise tools |
-| `~/tools/bin` | standalone scripts (separate repo, on `PATH` if present) |
+| `~/tools/bin` | standalone scripts (separate repo; add to `PATH` in `zsh-private/` if wanted) |

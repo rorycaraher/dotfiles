@@ -7,3 +7,6 @@ done
 for f in ~/.config/zsh-private/*.zsh(N); do
   source "$f"
 done
+
+# an empty entry (e.g. "$UNSET:$PATH") would put . on PATH
+path=(${path:#})

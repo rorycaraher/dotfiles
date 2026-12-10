@@ -58,15 +58,16 @@ no snapshots, no restore script. The `settings.json` merge keeps one rolling
 symlinked as a whole directory. Numbering: `00` PATH, `10` shell core, `20`
 per-tool config, `40` shell hooks that must run after tools exist
 (`mise activate`, `direnv hook`), `90+` prompt and plugins last. New topic =
-new numbered file.
+new numbered file. `00-path.zsh` sets `typeset -U path`, so prepends never
+duplicate; add directories as `path=(~/dir(N/) $path)` (skipped if missing).
 
 **Two host-specific escape hatches, same shape:**
 `~/.config/zsh-private/*.zsh` (shell) and `~/.config/mise/conf.d/*.toml`
 (mise tools) — both auto-loaded by their tool, both unmanaged, both gitignored.
 
-**Standalone scripts don't live here.** `~/tools/bin` is on `PATH` (via
-`00-path.zsh`) and belongs to a separate repo; a missing directory is ignored.
-Config goes in this repo, programs in that one.
+**Standalone scripts don't live here.** They belong in a separate repo
+(`~/tools/bin`), which this repo does not put on `PATH`; a host that wants it
+adds it in `zsh-private/`. Config goes in this repo, programs in that one.
 
 **`nvim/` is symlinked whole to `~/.config/nvim`.** `init.lua` sets the
 leader, then loads `lua/config/{options,keymaps,lsp,lazy}`. lazy.nvim loads
