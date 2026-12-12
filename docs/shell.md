@@ -6,7 +6,7 @@
 
 ## PATH
 
-`~/.cargo/bin` and `~/.local/bin` are prepended if they exist (`00-path.zsh`).
+`~/.local/bin` is prepended if it exists (`00-path.zsh`).
 PATH is deduplicated (`typeset -U`), so `exec zsh` doesn't grow it, and
 empty entries are stripped after `zsh-private/` loads.
 

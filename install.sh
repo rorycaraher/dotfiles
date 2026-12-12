@@ -164,8 +164,9 @@ fi
 # Trust both paths: mise may resolve the symlink to the repo file. Non-fatal.
 if command -v mise >/dev/null 2>&1; then
   step "Trusting and installing mise tools..."
-  run mise trust "$HOME/.config/mise/config.toml" "$DOTFILES/mise/config.toml" \
-    || warn "mise trust failed -- run 'mise trust' by hand later."
+  for f in "$HOME/.config/mise/config.toml" "$DOTFILES/mise/config.toml"; do
+    run mise trust "$f" || warn "mise trust $f failed -- run it by hand later."
+  done
   run mise install || warn "mise install failed -- run 'mise install' by hand later."
 fi
 

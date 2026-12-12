@@ -55,18 +55,16 @@ too, except `.git`.
 
 Native `vim.lsp.enable()`, enabled in `config/lsp.lua`, config in
 `lsp/<server>.lua`: `terraformls`, `marksman`, `gopls`, `bashls`
-(sh, bash and zsh; `shellcheck` diagnostics don't cover zsh), `rust_analyzer`,
-`pyright` (types), `ruff` (lint, format), `html` and `cssls` (css, scss,
-less) and `emmet_language_server` (html, css, scss, less: `ul>li*3`, `m10`
-as completions). `html` also covers CSS inside `<style>` and `style=""`.
+(sh, bash and zsh; `shellcheck` diagnostics don't cover zsh), `pyright`
+(types), `ruff` (lint, format), `html` and `cssls` (css, scss, less) and
+`emmet_language_server` (html, css, scss, less: `ul>li*3`, `m10` as
+completions). `html` also covers CSS inside `<style>` and `style=""`.
 
 Servers come from the Brewfile, not Mason, except npm-distributed ones
 (`bashls`, `pyright`, `html`, `cssls`, `emmet_language_server`), which are
 `npm:` tools in `mise/config.toml` so Node comes from mise, not Homebrew.
 To add one: brew it (or add an `npm:` line to `mise/config.toml`), add
 `lsp/<server>.lua`, add the name to `config/lsp.lua`.
-
-`rust_analyzer` comes from rustup instead, so it matches the toolchain: `rustup component add rust-analyzer rust-src`.
 
 Colour values (hex, `rgb()`, `hsl()`, named) in CSS are highlighted in
 their own colour via the LSP `textDocument/documentColor` support built into

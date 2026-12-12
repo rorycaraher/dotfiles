@@ -2,14 +2,10 @@
 
 ## Global instructions
 
-`claude/AGENTS.md` is symlinked to `~/.claude/AGENTS.md`; `claude/CLAUDE.md`
-is a one-line `@AGENTS.md` shim so Claude Code reads it. It holds two rules:
-
-- **Git**: agents run read-only commands (`status`, `diff`, `log`, `show`,
-  `blame`) only. I run everything state-changing.
-- **Terraform / OpenTofu**: agents run `fmt`, `validate`, `tflint` only. No
-  `init`, `plan`, `apply`, `destroy`, `import`, mutating `state`, `taint`, or
-  `workspace`. A human reads every plan.
+`claude/CLAUDE.md` is symlinked to `~/.claude/CLAUDE.md`, Claude Code's
+global instructions file. It covers communication, scope of changes,
+verification, git, safety (including Terraform: `fmt` and `validate` only
+without approval), tools and plan mode.
 
 Code style and build commands belong in each repo's own `AGENTS.md`.
 `templates/AGENTS.md` is a skeleton to copy into other repos, with a

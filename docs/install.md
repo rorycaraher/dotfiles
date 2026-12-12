@@ -21,7 +21,6 @@ Every script is idempotent and takes `-n` / `--dry-run` to preview.
 | `mise/config.toml` | `~/.config/mise/config.toml` |
 | `terraform/config.tfrc` | `~/.config/terraform/config.tfrc` |
 | `claude/CLAUDE.md` | `~/.claude/CLAUDE.md` |
-| `claude/AGENTS.md` | `~/.claude/AGENTS.md` |
 | `ghostty/config.ghostty` | `~/.config/ghostty/config.ghostty` |
 | `ghostty/theme.ghostty` | `~/.config/ghostty/theme.ghostty` |
 | `ghostty/keybinds.ghostty` | `~/.config/ghostty/keybinds.ghostty` |

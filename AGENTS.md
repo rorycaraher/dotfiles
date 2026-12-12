@@ -84,9 +84,10 @@ all casks. `tf` (in `zsh/config/20-terraform.zsh`) runs `${TF_BINARY:-tofu}`; a 
 Terraform sets `TF_BINARY=terraform` in `zsh-private/`.
 
 **`claude/` and `templates/` are deployed payloads, not repo meta.**
-`claude/AGENTS.md` + `claude/CLAUDE.md` are the *global* `~/.claude/`
-instructions this repo installs on the machine — unrelated to this file.
-`templates/AGENTS.md` is a skeleton to copy into *other* projects.
+`claude/CLAUDE.md` holds the *global* agent instructions this repo installs to
+`~/.claude/CLAUDE.md` — unrelated to this file. `claude/settings.json` is
+merged (above). `templates/AGENTS.md` is a skeleton to copy into *other*
+projects.
 
 ## Docs
 
